@@ -294,7 +294,6 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <div class="preorder-pay-area">
 <div class="preorder-price" id="preorder-price" style="display:none"><del>799р</del> <strong>429 ₽</strong></div>
 <a class="donate-button preorder-pay disabled" id="preorder-pay" href="#" aria-disabled="true" tabindex="-1">Оплата скоро откроется</a>
-<div class="note" id="preorder-pay-hint">Кнопка оплаты пока отключена.</div>
 </div>
 </div>
 </section>
@@ -326,7 +325,6 @@ const PREORDER_PAYMENT_URL = 'https://boosty.to/stenchik/posts/1e3dfdec-6244-44b
 const VK_CONTACT_URL = 'https://vk.ru/mevi_26';
 
 const preorderPay = document.getElementById('preorder-pay');
-const preorderPayHint = document.getElementById('preorder-pay-hint');
 const preorderVk = document.getElementById('preorder-vk');
 
 if (preorderVk && /^https:\/\//i.test(VK_CONTACT_URL)) {
@@ -342,7 +340,6 @@ if (preorderPay && PREORDER_PAYMENT_ENABLED && /^https:\/\//i.test(PREORDER_PAYM
   preorderPay.removeAttribute('tabindex');
   preorderPay.target = '_blank';
   preorderPay.rel = 'noopener noreferrer';
-  if (preorderPayHint) preorderPayHint.textContent = 'После оплаты напиши во ВКонтакте, предоставь чек об оплате услуги — это нужно для подтверждения платежа и получения предзаказа.';
 }
 
 const nav = document.querySelector('.nav');
