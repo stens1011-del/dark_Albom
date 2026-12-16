@@ -506,7 +506,8 @@ if (menuToggle && nav) {
   menuToggle.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.textContent = isOpen ? 'ЗАКРЫТЬ' : 'МЕНЮ ☰';
+    const isEnglish = document.documentElement.lang === 'en';
+    menuToggle.textContent = isEnglish ? (isOpen ? 'CLOSE' : 'MENU ☰') : (isOpen ? 'ЗАКРЫТЬ' : 'МЕНЮ ☰');
   });
 }
 
@@ -615,6 +616,10 @@ function setLanguage(lang) {
     const element = document.querySelector(selector);
     if (element) element.textContent = values[language === 'en' ? 1 : 0];
   });
+  const languageGroup = document.querySelector('.language-switch');
+  if (languageGroup) languageGroup.setAttribute('aria-label', language === 'en' ? 'Choose language' : 'Выбор языка');
+  const siteNav = document.getElementById('site-nav');
+  if (siteNav) siteNav.setAttribute('aria-label', language === 'en' ? 'Site sections' : 'Разделы сайта');
   document.querySelectorAll('.language-switch button').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   });
