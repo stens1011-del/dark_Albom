@@ -214,6 +214,32 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .gate-seal{color:#c18b58;font-size:27px;margin:12px 0}
 @media(max-width:650px){.gate-stage{padding:65px 16px 30px;min-height:90svh}.gate-doors{inset:5% 3%}.gate-door{border-width:5px;outline-offset:-9px}.gate-links{grid-template-columns:1fr}.gate-link{min-height:90px;padding:13px}.gate-close{right:30px;top:20px;max-width:calc(100% - 60px)}.gate-caption p{font-size:17px}}
 
+/* Улучшенная мобильная компоновка врат и навигации */
+@media(max-width:650px){
+  .gate-overlay{padding:8px;align-items:start}
+  .gate-stage{width:100%;min-height:calc(100vh - 16px);min-height:calc(100dvh - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;justify-content:flex-start;padding:76px 16px 24px}
+  .gate-close{top:12px;right:14px;padding:10px 15px;font-size:15px;min-height:42px}
+  .gate-content{width:100%;margin:auto 0}
+  .gate-caption h2{font-size:clamp(36px,10vw,54px);line-height:1.05}
+  .gate-date{font-size:clamp(34px,9vw,48px);letter-spacing:.08em;margin:4px 0 14px}
+  .gate-links{width:100%;gap:10px;margin-top:18px}
+  .gate-link{width:100%;min-height:76px;padding:12px 14px;gap:4px;border-radius:2px}
+  .gate-link strong{font-size:20px;line-height:1.15}
+  .gate-link span{font-size:15px;line-height:1.25}
+  .nav button{min-height:44px}
+  .menu-toggle{min-height:42px}
+  .hero-actions .enter{min-height:46px;padding:12px 18px}
+}
+@media(max-width:380px){
+  .gate-stage{padding-left:12px;padding-right:12px}
+  .gate-caption h2{font-size:34px}
+  .gate-caption p{font-size:16px}
+  .gate-link{min-height:72px;padding:10px}
+  .gate-link strong{font-size:18px}
+  .gate-link span{font-size:14px}
+}
+
+
 </style>
 </head>
 <body>
