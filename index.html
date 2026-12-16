@@ -625,6 +625,7 @@ const languageTexts = {
 };
 function setLanguage(lang) {
   const language = lang === 'en' ? 'en' : 'ru';
+  try { localStorage.setItem('sten-site-language', language); } catch (error) { /* storage may be unavailable */ }
   document.documentElement.lang = language;
   document.title = language === 'en' ? 'STEN — A Dark Fairy-Tale World' : 'STEN — Мрачно-Сказочный мир';
   const description = document.querySelector('meta[name="description"]');
@@ -656,6 +657,14 @@ function setLanguage(lang) {
 document.querySelectorAll('.language-switch [data-lang]').forEach(button => {
   button.addEventListener('click', () => setLanguage(button.dataset.lang));
 });
+
+// Restore the visitor's language choice on every visit; default to Russian.
+let savedLanguage = 'ru';
+try {
+  const storedLanguage = localStorage.getItem('sten-site-language');
+  if (storedLanguage === 'en' || storedLanguage === 'ru') savedLanguage = storedLanguage;
+} catch (error) { /* storage may be unavailable */ }
+setLanguage(savedLanguage);
 
 const initialTab = location.hash.slice(1);
 if (initialTab && initialTab !== 'home') showTab(initialTab);
