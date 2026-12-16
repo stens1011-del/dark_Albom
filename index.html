@@ -189,12 +189,12 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .gate-caption .kicker{letter-spacing:.3em}
 .gate-caption h2{font-family:'UnifrakturCook',serif;font-size:clamp(42px,8vw,76px);margin:12px 0;color:#ead6bd}
 .gate-caption p{font-size:19px}
-.gate-doors{position:absolute;inset:0;display:flex;overflow:hidden;pointer-events:none;perspective:1200px;z-index:2}
-.gate-door{width:50%;height:100%;position:relative;background:repeating-linear-gradient(90deg,#211817 0,#211817 18px,#39271f 20px,#211817 27px);border:8px ridge #8b6945;box-shadow:inset 0 0 55px #000,0 0 30px #000;transition:transform 1.65s cubic-bezier(.2,.75,.15,1)}
+.gate-doors{position:absolute;inset:4% 5%;display:flex;overflow:visible;pointer-events:none;perspective:1200px;z-index:2;border:3px double #c19a68;box-shadow:0 0 0 5px #211713,0 0 28px #000,inset 0 0 24px #000}
+.gate-door{width:50%;height:100%;position:relative;background:repeating-linear-gradient(90deg,#211817 0,#211817 18px,#39271f 20px,#211817 27px);border:8px ridge #a17b50;outline:1px solid #d0ad7b;outline-offset:-13px;box-shadow:inset 0 0 55px #000,0 0 18px #000;transition:transform 1.65s cubic-bezier(.2,.75,.15,1)}
 .gate-door:before{content:"";position:absolute;inset:9%;border:3px double #b38b58;box-shadow:inset 0 0 25px #000}
 .gate-door:after{content:"✦";position:absolute;top:50%;font-size:clamp(52px,10vw,110px);color:#c49b64;text-shadow:0 0 25px #d6a86a;transform:translateY(-50%)}
-.gate-door.left{transform-origin:left center;border-right:3px solid #b18a5d}
-.gate-door.right{transform-origin:right center;border-left:3px solid #b18a5d}
+.gate-door.left{transform-origin:left center;border-right:4px solid #d0ad7b}
+.gate-door.right{transform-origin:right center;border-left:4px solid #d0ad7b}
 .gate-door.left:after{right:18%}.gate-door.right:after{left:18%}
 .gate-overlay.open .gate-door.left{transform:rotateY(-108deg)}
 .gate-overlay.open .gate-door.right{transform:rotateY(108deg)}
@@ -209,7 +209,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .gate-close{position:absolute;right:28px;top:25px;z-index:5;border:1px solid #806c55;background:#171216;color:#e8d8c3;padding:9px 13px;cursor:pointer}
 .gate-close:hover{background:#49301f}
 .gate-seal{color:#c18b58;font-size:27px;margin:12px 0}
-@media(max-width:650px){.gate-stage{padding:65px 16px 30px;min-height:90svh}.gate-links{grid-template-columns:1fr}.gate-link{min-height:90px;padding:13px}.gate-close{right:18px;top:16px}.gate-caption p{font-size:17px}}
+@media(max-width:650px){.gate-stage{padding:65px 16px 30px;min-height:90svh}.gate-doors{inset:5% 3%}.gate-door{border-width:5px;outline-offset:-9px}.gate-links{grid-template-columns:1fr}.gate-link{min-height:90px;padding:13px}.gate-close{right:18px;top:16px}.gate-caption p{font-size:17px}}
 
 </style>
 </head>
@@ -225,7 +225,6 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <button role="tab" aria-selected="false" data-tab="album">Об альбоме</button>
 <button role="tab" aria-selected="false" data-tab="azeroth">Мир Азерот</button>
 <button role="tab" aria-selected="false" data-tab="creatures">Персонажи</button>
-<button role="tab" aria-selected="false" data-tab="tracks">Трек-лист</button>
 <button class="support-tab" role="tab" aria-selected="false" data-tab="support">Поддержать</button>
 </nav>
 </div>
