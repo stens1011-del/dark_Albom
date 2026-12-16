@@ -177,6 +177,40 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .preorder-pay.disabled{opacity:.48;cursor:not-allowed;pointer-events:none;filter:grayscale(.45)}
 @media(max-width:650px){.hero-actions{gap:8px}.hero-actions .enter{padding:11px 15px;font-size:13px}}
 
+
+/* Древние врата */
+.gate-trigger{cursor:pointer;background:linear-gradient(135deg,#3b2b20,#171216);font-family:inherit}
+.gate-trigger:hover{background:linear-gradient(135deg,#775333,#261a19);box-shadow:0 0 28px #c18b5866;transform:translateY(-2px)}
+.gate-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:22px;background:#050407f2;opacity:0;visibility:hidden;transition:opacity .55s,visibility .55s;overflow:auto}
+.gate-overlay.open{opacity:1;visibility:visible}
+.gate-stage{width:min(980px,100%);min-height:min(720px,92svh);position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:38px 24px;border:1px solid #9a7954;background:radial-gradient(ellipse at 50% 40%,#49301f66,transparent 58%),linear-gradient(180deg,#1d171b,#0c0a0e);box-shadow:0 0 90px #000}
+.gate-stage:before,.gate-stage:after{content:"";position:absolute;inset:12px;border:1px solid #9a795433;pointer-events:none}
+.gate-caption{position:relative;z-index:3;text-align:center;max-width:680px}
+.gate-caption .kicker{letter-spacing:.3em}
+.gate-caption h2{font-family:'UnifrakturCook',serif;font-size:clamp(42px,8vw,76px);margin:12px 0;color:#ead6bd}
+.gate-caption p{font-size:19px}
+.gate-doors{position:absolute;inset:0;display:flex;overflow:hidden;pointer-events:none;perspective:1200px;z-index:2}
+.gate-door{width:50%;height:100%;position:relative;background:repeating-linear-gradient(90deg,#211817 0,#211817 18px,#39271f 20px,#211817 27px);border:8px ridge #8b6945;box-shadow:inset 0 0 55px #000,0 0 30px #000;transition:transform 1.65s cubic-bezier(.2,.75,.15,1)}
+.gate-door:before{content:"";position:absolute;inset:9%;border:3px double #b38b58;box-shadow:inset 0 0 25px #000}
+.gate-door:after{content:"✦";position:absolute;top:50%;font-size:clamp(52px,10vw,110px);color:#c49b64;text-shadow:0 0 25px #d6a86a;transform:translateY(-50%)}
+.gate-door.left{transform-origin:left center;border-right:3px solid #b18a5d}
+.gate-door.right{transform-origin:right center;border-left:3px solid #b18a5d}
+.gate-door.left:after{right:18%}.gate-door.right:after{left:18%}
+.gate-overlay.open .gate-door.left{transform:rotateY(-108deg)}
+.gate-overlay.open .gate-door.right{transform:rotateY(108deg)}
+.gate-content{position:relative;z-index:1;width:min(760px,100%);text-align:center;opacity:0;transform:translateY(18px);transition:opacity .7s .9s,transform .7s .9s}
+.gate-overlay.open .gate-content{opacity:1;transform:none}
+.gate-date{font-size:clamp(36px,7vw,64px);letter-spacing:.13em;color:#f0d7b5;margin:5px 0 22px}
+.gate-links{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:24px}
+.gate-link{display:flex;min-height:145px;flex-direction:column;justify-content:center;gap:9px;padding:20px 14px;border:1px solid #9a7954;background:linear-gradient(145deg,#35251e,#171216);color:#ead6bd;cursor:pointer;transition:.25s}
+.gate-link:hover{transform:translateY(-4px);border-color:#e0b77f;box-shadow:0 8px 30px #0008,0 0 20px #c18b5844}
+.gate-link strong{font-size:22px;font-weight:600}
+.gate-link span{font-size:16px;color:#b9a891}
+.gate-close{position:absolute;right:28px;top:25px;z-index:5;border:1px solid #806c55;background:#171216;color:#e8d8c3;padding:9px 13px;cursor:pointer}
+.gate-close:hover{background:#49301f}
+.gate-seal{color:#c18b58;font-size:27px;margin:12px 0}
+@media(max-width:650px){.gate-stage{padding:65px 16px 30px;min-height:90svh}.gate-links{grid-template-columns:1fr}.gate-link{min-height:90px;padding:13px}.gate-close{right:18px;top:16px}.gate-caption p{font-size:17px}}
+
 </style>
 </head>
 <body>
@@ -204,9 +238,31 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <div class="ornament">✦</div>
 <div class="release">Дата выхода альбома</div>
 <div class="date">01.05.2027</div>
-<div class="hero-actions"><a class="enter" href="#" data-tab-link="album">Открыть врата</a><a class="enter preorder-enter" href="#" data-tab-link="preorder">Предзаказ</a></div>
+<div class="hero-actions"><button class="enter gate-trigger" id="open-gates" type="button">Открыть врата</button></div>
 </div>
 </header>
+
+
+<div class="gate-overlay" id="gate-overlay" aria-hidden="true">
+  <div class="gate-stage" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <button class="gate-close" id="close-gates" type="button" aria-label="Закрыть врата">Закрыть ✕</button>
+    <div class="gate-content">
+      <div class="kicker">Печать Азерота снята</div>
+      <h2 id="gate-title">Добро пожаловать за врата</h2>
+      <div class="gate-seal">✦ ✧ ✦</div>
+      <p>Перед тобой открылся Мрачно-Сказочный мир. Выбери, какую тайну исследовать первой.</p>
+      <div class="preorder-date-label">Мировая премьера альбома</div>
+      <div class="gate-date">01.05.2027</div>
+      <div class="preorder-divider"></div>
+      <div class="gate-links">
+        <button class="gate-link" type="button" data-gate-tab="tracks"><strong>Содержимое врат</strong><span>Открыть музыкальные главы и трек-лист</span></button>
+        <button class="gate-link" type="button" data-gate-tab="album"><strong>Легенда альбома</strong><span>Узнать историю тёмной сказки</span></button>
+        <button class="gate-link" type="button" data-gate-tab="preorder"><strong>Предзаказ</strong><span>Перейти к раннему доступу</span></button>
+      </div>
+    </div>
+    <div class="gate-doors" aria-hidden="true"><div class="gate-door left"></div><div class="gate-door right"></div></div>
+  </div>
+</div>
 
 <main>
 
@@ -388,6 +444,34 @@ if (menuToggle && nav) {
     const isOpen = nav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     menuToggle.textContent = isOpen ? 'ЗАКРЫТЬ ✕' : 'МЕНЮ ☰';
+  });
+}
+
+
+const gateOverlay = document.getElementById('gate-overlay');
+const openGates = document.getElementById('open-gates');
+const closeGates = document.getElementById('close-gates');
+function setGates(open) {
+  if (!gateOverlay) return;
+  gateOverlay.classList.toggle('open', open);
+  gateOverlay.setAttribute('aria-hidden', String(!open));
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+if (openGates) openGates.addEventListener('click', () => setGates(true));
+if (closeGates) closeGates.addEventListener('click', () => setGates(false));
+if (gateOverlay) {
+  gateOverlay.addEventListener('click', event => {
+    if (event.target === gateOverlay) setGates(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') setGates(false);
+  });
+  gateOverlay.querySelectorAll('[data-gate-tab]').forEach(button => {
+    button.addEventListener('click', () => {
+      const tab = button.dataset.gateTab;
+      setGates(false);
+      showTab(tab);
+    });
   });
 }
 
