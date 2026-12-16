@@ -118,6 +118,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .two-col{display:grid;grid-template-columns:1fr .9fr;gap:55px;align-items:center}
 .art{min-height:410px;border:1px solid #a48d6a66;background:linear-gradient(0deg,#100e11a8,#100e1133),url('cover.png') center 58%/cover;box-shadow:0 25px 80px #0008;position:relative}
 .art:after{content:none}
+.azeroth-art{background-position:center 42%}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
 .card{padding:24px;border:1px solid #8e7c6570;background:linear-gradient(145deg,#211c20,#121014);min-height:145px}
@@ -139,6 +140,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 /* Кнопка мобильного меню */
 .menu-toggle{display:none;border:1px solid #8f7657;background:#211b20;color:#ead6bd;padding:9px 13px;font-size:14px;letter-spacing:.12em;cursor:pointer}
 .menu-toggle:hover{background:#8b68401c;color:#f0d2a9}
+.menu-toggle{white-space:nowrap;min-width:104px;text-align:center}
 @media(max-width:800px){
 .topbar{width:calc(100% - 28px);padding:12px 0;align-items:flex-start;flex-direction:column;gap:8px}
 .nav{justify-content:flex-start;width:100%;gap:3px}
@@ -287,7 +289,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <p>В этом мире живут магические существа: колдуны и тролли, вампиры и лесные духи, великаны, нежить и создания, чьи имена давно стёрлись из памяти людей.</p>
 <p>У каждого места — своя тайна. У каждого жителя — своя история.</p>
 </div>
-<div class="art" role="img" aria-label="Деревня Азерота в тумане"></div>
+<div class="art azeroth-art" role="img" aria-label="Деревня Азерота в тумане"></div>
 </div>
 </section>
 
@@ -442,7 +444,7 @@ if (menuToggle && nav) {
   menuToggle.addEventListener('click', () => {
     const isOpen = nav.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
-    menuToggle.textContent = isOpen ? 'ЗАКРЫТЬ ✕' : 'МЕНЮ ☰';
+    menuToggle.textContent = isOpen ? 'ЗАКРЫТЬ' : 'МЕНЮ ☰';
   });
 }
 
