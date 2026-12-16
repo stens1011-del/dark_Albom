@@ -262,6 +262,17 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 }
 
 
+.language-switch{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.language-switch button{border:1px solid #806c55;background:#171216;color:#c9bdad;padding:7px 10px;min-width:40px;cursor:pointer;font-size:13px;letter-spacing:.08em}
+.language-switch button[aria-pressed="true"]{background:#5b3b28;border-color:#c18b58;color:#f0d7b5}
+@media(max-width:650px){
+.topbar{grid-template-columns:1fr auto auto}
+.language-switch{grid-column:3;grid-row:1}
+.menu-toggle{grid-column:2;grid-row:1}
+.language-switch button{min-width:36px;padding:7px 8px;font-size:12px}
+}
+
+
 </style>
 </head>
 <body>
@@ -271,6 +282,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <div class="topbar">
 <a class="brand" href="#" aria-label="STEN — главная" data-tab-link="home">STEN</a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">МЕНЮ ☰</button>
+<div class="language-switch" role="group" aria-label="Выбор языка"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 <nav class="nav" id="site-nav" role="tablist" aria-label="Разделы сайта">
 <button role="tab" aria-selected="true" data-tab="home">Главная</button>
 
@@ -525,6 +537,101 @@ if (gateOverlay) {
     });
   });
 }
+
+
+/* Переключение русского и английского языков */
+const languageTexts = {
+  '.nav [data-tab="home"]':['Главная','Home'],
+  '.nav [data-tab="azeroth"]':['Мир Азерот','The World of Azeroth'],
+  '.nav [data-tab="creatures"]':['Персонажи','Characters'],
+  '.nav [data-tab="support"]':['Поддержать','Support'],
+  '.hero .eyebrow':['Музыкальное путешествие во тьму','A Musical Journey into Darkness'],
+  '.hero .subtitle':['Мрачно-Сказочный мир','A Dark Fairy-Tale World'],
+  '.hero .release':['Дата выхода альбома','Album Release Date'],
+  '#open-gates':['Открыть врата','Open the Gates'],
+  '#close-gates':['Закрыть ✕','Close ✕'],
+  '.gate-content > .kicker':['Печать Азерота снята','The Seal of Azeroth Is Broken'],
+  '#gate-title':['Добро пожаловать за врата','Welcome Beyond the Gates'],
+  '.gate-content > p':['Перед тобой открылся Мрачно-Сказочный мир. Выбери, какую тайну исследовать первой.','The Dark Fairy-Tale World lies before you. Choose which mystery to explore first.'],
+  '.gate-content .preorder-date-label':['Мировая премьера альбома','Worldwide Album Release'],
+  '.gate-link:nth-child(1) strong':['Содержимое врат','The Gate’s Secrets'],
+  '.gate-link:nth-child(1) span':['Открыть музыкальные главы и трек-лист','Explore the musical chapters and tracklist'],
+  '.gate-link:nth-child(2) strong':['Легенда альбома','The Album Legend'],
+  '.gate-link:nth-child(2) span':['Узнать историю тёмной сказки','Discover the story behind the dark fairy tale'],
+  '.gate-link:nth-child(3) strong':['Предзаказ','Pre-order'],
+  '.gate-link:nth-child(3) span':['Перейти к раннему доступу','Get early access'],
+  '#panel-album .kicker':['Новая музыкальная история · STEN','A New Musical Story · STEN'],
+  '#panel-album h2':['Сказка, у которой тёмная сторона','A Fairy Tale with a Dark Side'],
+  '#panel-album p:nth-of-type(1)':['«Мрачно-Сказочный мир» — альбом исполнителя Sten, приглашающий в загадочную вселенную, где древние легенды оживают, а за каждым огоньком в тумане скрывается своя история.','“A Dark Fairy-Tale World” is an album by Sten, inviting you into a mysterious universe where ancient legends come alive and every light in the mist hides a story.'],
+  '#panel-album p:nth-of-type(2)':['Здесь красота соседствует с ужасом, магия — с проклятиями, а каждый шаг уводит глубже в мир, полный тайн, чудес и неожиданных встреч.','Here, beauty stands beside horror, magic intertwines with curses, and every step leads deeper into a world of secrets, wonders, and unexpected encounters.'],
+  '#panel-album p:nth-of-type(3)':['Каждая песня — новая глава большой сказки. Но помни: в Азероте не всякий путник возвращается домой.','Every song is a new chapter in a grand tale. But remember: not every traveller returns home from Azeroth.'],
+  '#panel-azeroth .kicker':['Добро пожаловать в Азерот','Welcome to Azeroth'],
+  '#panel-azeroth h2':['Мир, где оживают легенды','A World Where Legends Come Alive'],
+  '#panel-azeroth p:nth-of-type(1)':['Азерот — сказочный мир, затерянный между древними лесами, туманными болотами и забытыми королевствами. Здесь в каждом трактире шепчутся легенды, в руинах мерцает забытая магия, а ночные дороги ведут к местам, которых нет ни на одной карте.','Azeroth is a fantasy world lost among ancient forests, misty swamps, and forgotten kingdoms. Legends are whispered in every tavern, forgotten magic flickers in the ruins, and night roads lead to places found on no map.'],
+  '#panel-azeroth p:nth-of-type(2)':['В этом мире живут магические существа: колдуны и тролли, вампиры и лесные духи, великаны, нежить и создания, чьи имена давно стёрлись из памяти людей.','This world is home to magical beings: warlocks and trolls, vampires and forest spirits, giants, the undead, and creatures whose names have long faded from human memory.'],
+  '#panel-azeroth p:nth-of-type(3)':['У каждого места — своя тайна. У каждого жителя — своя история.','Every place has a secret. Every inhabitant has a story.'],
+  '#panel-creatures .kicker':['Бестиарий Азерота','The Bestiary of Azeroth'],
+  '#panel-creatures h2':['Те, кто скрывается во тьме','Those Who Lurk in the Dark'],
+  '#panel-creatures > .inner > p':['Не все обитатели Азерота злы. Но у каждого есть характер, прошлое и причина, по которой он оказался в этой сказке.','Not all the inhabitants of Azeroth are evil. Each has a personality, a past, and a reason for being part of this tale.'],
+  '#panel-creatures .card:nth-child(1) h3':['Колдуны','Warlocks'],
+  '#panel-creatures .card:nth-child(1) p':['Хранят древние заклинания и знают цену магии.','They guard ancient spells and know the price of magic.'],
+  '#panel-creatures .card:nth-child(2) h3':['Тролли','Trolls'],
+  '#panel-creatures .card:nth-child(2) p':['Обитают в старых усадьбах и лесных поселениях.','They dwell in old manors and woodland settlements.'],
+  '#panel-creatures .card:nth-child(3) h3':['Вампиры','Vampires'],
+  '#panel-creatures .card:nth-child(3) p':['Ночные аристократы, чьи замки видны при лунном свете.','Aristocrats of the night, their castles visible in the moonlight.'],
+  '#panel-creatures .card:nth-child(4) h3':['Лесные духи','Forest Spirits'],
+  '#panel-creatures .card:nth-child(4) p':['Оберегают чащи и сбивают путников с троп.','They protect the deep woods and lead travellers astray.'],
+  '#panel-creatures .card:nth-child(5) h3':['Нежить','The Undead'],
+  '#panel-creatures .card:nth-child(5) p':['Те, кто не смог оставить этот мир.','Those who could not leave this world behind.'],
+  '#panel-creatures .card:nth-child(6) h3':['Чудовища','Monsters'],
+  '#panel-creatures .card:nth-child(6) p':['Древние существа из самых тёмных легенд.','Ancient beings from the darkest legends.'],
+  '#panel-tracks .kicker':['Музыкальные главы','Musical Chapters'],
+  '#panel-tracks h2':['Трек-лист','Tracklist'],
+  '#panel-tracks .inner > p:first-of-type':['Список композиций альбома.','Album tracklist.'],
+  '#panel-tracks .note':['Перед вам полный Трек-Лист.','Here is the complete tracklist.'],
+  '#panel-preorder .kicker':['Ранний доступ · STEN','Early Access · STEN'],
+  '#panel-preorder h2':['Предзаказ альбома','Album Pre-order'],
+  '#panel-preorder .inner > p:first-of-type':['Оформи предзаказ 4 треков из альбома «Мрачно-Сказочный мир» и стань одним из первых слушателей.','Pre-order four tracks from “A Dark Fairy-Tale World” and be among the first to hear them.'],
+  '#panel-preorder .preorder-date-label':['Дата предзаказа','Pre-order Date'],
+  '#panel-preorder .preorder-payment-note':['После оплаты, вы получите архив с треками, 1 из них фит.','After payment, you will receive an archive containing the tracks, including one collaboration.'],
+  '#preorder-vk':['Связаться во ВКонтакте ↗','Contact us on VKontakte ↗'],
+  '#panel-support .kicker':['Поддержка независимой музыки','Support Independent Music'],
+  '#panel-support h2':['Помоги этой сказке звучать','Help This Tale Come to Life'],
+  '#panel-support p:nth-of-type(1)':['Создание музыки — это долгий путь: запись, работа над звучанием, оборудование и новые идеи. Твоя поддержка помогает Sten продолжать творить, записывать песни и открывать новые главы музыкального Азерота.','Making music is a long journey: recording, sound production, equipment, and new ideas. Your support helps Sten keep creating, recording songs, and opening new chapters in the musical world of Azeroth.'],
+  '#panel-support p:nth-of-type(2)':['Даже небольшой вклад помогает этой истории продолжаться. Спасибо каждому, кто поддерживает независимую музыку!','Even a small contribution helps this story continue. Thank you to everyone who supports independent music!'],
+  '#panel-support .donate-button':['Поддержать STEN ↗','Support STEN ↗'],
+  '#panel-support .note':['Пожертвование откроется на DonationAlerts','Donations are processed through DonationAlerts'],
+  '.footer':['✦ STEN · МРАЧНО-СКАЗОЧНЫЙ МИР · 2027 ✦','✦ STEN · A DARK FAIRY-TALE WORLD · 2027 ✦']
+};
+function setLanguage(lang) {
+  const language = lang === 'en' ? 'en' : 'ru';
+  document.documentElement.lang = language;
+  document.title = language === 'en' ? 'STEN — A Dark Fairy-Tale World' : 'STEN — Мрачно-Сказочный мир';
+  const description = document.querySelector('meta[name="description"]');
+  if (description) description.content = language === 'en'
+    ? 'Sten — A Dark Fairy-Tale World. A musical journey through the world of Azeroth. Release: 01.05.2027.'
+    : 'Sten — Мрачно-Сказочный мир. Музыкальное путешествие по миру Азерот. Релиз 01.05.2027.';
+  Object.entries(languageTexts).forEach(([selector, values]) => {
+    const element = document.querySelector(selector);
+    if (element) element.textContent = values[language === 'en' ? 1 : 0];
+  });
+  document.querySelectorAll('.language-switch button').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+  });
+  if (menuToggle) {
+    const open = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.textContent = language === 'en' ? (open ? 'CLOSE' : 'MENU ☰') : (open ? 'ЗАКРЫТЬ' : 'МЕНЮ ☰');
+  }
+  const closeButton = document.getElementById('close-gates');
+  if (closeButton) closeButton.setAttribute('aria-label', language === 'en' ? 'Close the gates' : 'Закрыть врата');
+  const openButton = document.getElementById('open-gates');
+  if (openButton) openButton.setAttribute('aria-label', language === 'en' ? 'Open the gates' : 'Открыть врата');
+  const payButton = document.getElementById('preorder-pay');
+  if (payButton && PREORDER_PAYMENT_ENABLED) payButton.textContent = language === 'en' ? 'Pay ↗' : 'Оплатить ↗';
+}
+document.querySelectorAll('.language-switch [data-lang]').forEach(button => {
+  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+});
 
 const initialTab = location.hash.slice(1);
 if (initialTab && initialTab !== 'home') showTab(initialTab);
