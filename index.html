@@ -262,14 +262,16 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 }
 
 
+.brand-tools{display:flex;align-items:center;gap:14px;flex-shrink:0}
 .language-switch{display:flex;align-items:center;gap:4px;flex-shrink:0}
 .language-switch button{border:1px solid #806c55;background:#171216;color:#c9bdad;padding:7px 10px;min-width:40px;cursor:pointer;font-size:13px;letter-spacing:.08em}
 .language-switch button[aria-pressed="true"]{background:#5b3b28;border-color:#c18b58;color:#f0d7b5}
 @media(max-width:650px){
-.topbar{grid-template-columns:1fr auto auto}
-.language-switch{grid-column:3;grid-row:1}
+.topbar{grid-template-columns:1fr auto}
+.brand-tools{grid-column:1;grid-row:1;display:flex;align-items:center;gap:12px;min-width:0}
 .menu-toggle{grid-column:2;grid-row:1}
-.language-switch button{min-width:36px;padding:7px 8px;font-size:12px}
+.language-switch{gap:3px}
+.language-switch button{min-width:34px;padding:6px 7px;font-size:11px}
 }
 
 
@@ -280,9 +282,11 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <header class="hero" id="home">
 <div class="header">
 <div class="topbar">
+<div class="brand-tools">
 <a class="brand" href="#" aria-label="STEN — главная" data-tab-link="home">STEN</a>
-<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">МЕНЮ ☰</button>
 <div class="language-switch" role="group" aria-label="Выбор языка"><button type="button" data-lang="ru" aria-pressed="true">RU</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">МЕНЮ ☰</button>
 <nav class="nav" id="site-nav" role="tablist" aria-label="Разделы сайта">
 <button role="tab" aria-selected="true" data-tab="home">Главная</button>
 
