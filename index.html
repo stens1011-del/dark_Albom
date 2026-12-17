@@ -18,9 +18,9 @@ body{margin:0;background:var(--bg);color:var(--bone);font-family:'Cormorant Gara
 button,a{font:inherit}
 a{color:inherit;text-decoration:none}
 
-.hero{min-height:76px;height:auto;position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:visible;background:#100e11}
+.hero{min-height:min(820px,100svh);height:auto;position:relative;display:flex;flex-direction:column;justify-content:center;isolation:isolate;overflow:visible;background:#100e11}
 
-.hero:before{display:none;
+.hero:before{display:block;
 content:"";
 position:absolute;
 inset:0;
@@ -46,7 +46,7 @@ transform:scale(1.015)
 .nav .support-tab{border-color:#a47a4e;color:#e8c49b}
 
 /* Главный экран: поднятый текстовый блок */
-.hero-content{display:none;
+ .hero-content{display:block;
 width:min(1050px,calc(100% - 36px));
 margin:auto;
 text-align:center;
@@ -335,7 +335,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">МЕНЮ ☰</button>
 <nav class="nav" id="site-nav" role="tablist" aria-label="Разделы сайта">
 <button role="tab" aria-selected="true" data-tab="home">Главная</button>
-
+<button role="tab" aria-selected="false" data-tab="tracks">Трек-лист</button>
 <button role="tab" aria-selected="false" data-tab="azeroth">Мир Азерот</button>
 <button role="tab" aria-selected="false" data-tab="creatures">Персонажи</button>
 <button class="support-tab" role="tab" aria-selected="false" data-tab="support">Поддержать</button>
@@ -673,10 +673,10 @@ const nav = document.querySelector('.nav');
 const menuToggle = document.querySelector('.menu-toggle');
 const tabButtons = Array.from(document.querySelectorAll('.nav [data-tab]'));
 const panels = Array.from(document.querySelectorAll('.tab-panel'));
-const validTabs = ['album', 'azeroth', 'creatures', 'tracks', 'preorder', 'support'];
+const validTabs = ['home', 'album', 'azeroth', 'creatures', 'tracks', 'preorder', 'support'];
 
 function showTab(name) {
-  const selected = name === 'home' ? 'tracks' : (validTabs.includes(name) ? name : 'tracks');
+  const selected = validTabs.includes(name) ? name : 'home';
   tabButtons.forEach(button => {
     button.setAttribute('aria-selected', String(button.dataset.tab === selected));
   });
@@ -763,7 +763,8 @@ if (gateOverlay) {
 
 /* Переключение русского и английского языков */
 const languageTexts = {
-  '.nav [data-tab="home"]':['Трек-лист','Tracklist'],
+  '.nav [data-tab="home"]':['Главная','Home'],
+  '.nav [data-tab="tracks"]':['Трек-лист','Tracklist'],
   '.nav [data-tab="azeroth"]':['Мир Азерот','The World of Azeroth'],
   '.nav [data-tab="creatures"]':['Персонажи','Characters'],
   '.nav [data-tab="support"]':['Поддержать','Support'],
@@ -904,7 +905,7 @@ setLanguage(savedLanguage);
 
 const initialTab = location.hash.slice(1);
 if (initialTab && initialTab !== 'home') showTab(initialTab);
-else showTab('tracks');
+else showTab('home');
 
 const chaptersScreen = document.getElementById('chapters-screen');
 if (new URLSearchParams(location.search).get('chapters') === '1' && chaptersScreen) {
