@@ -291,6 +291,36 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .chapters-choice:disabled{opacity:.7;cursor:default}
 @media(max-width:600px){.chapters-screen{padding:14px}.chapters-card{padding:30px 18px}.chapters-actions{grid-template-columns:1fr;gap:10px}.chapters-choice{min-height:94px;padding:14px}.chapters-choice strong{font-size:20px}}
 
+
+/* Альбомное прослушивание и карточки треков */
+.listening-album{text-align:center}
+.listening-intro{max-width:760px;margin:0 auto 28px}
+.album-cover-view{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 42px;padding:12px;background:linear-gradient(145deg,#392a24,#100d10);border:1px solid #9a7954;color:#cdb99f;cursor:zoom-in;max-width:min(390px,90vw);width:100%;font:inherit}
+.album-cover-view img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;box-shadow:0 12px 35px #000b}
+.album-cover-view span{font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.listening-tracklist{display:grid;grid-template-columns:1fr;gap:14px;text-align:left}
+.listen-track{display:grid;grid-template-columns:112px minmax(0,1fr);gap:18px;align-items:center;padding:15px;border:1px solid #554235;background:linear-gradient(110deg,#21191a,#100e11);box-shadow:0 8px 22px #0005}
+.track-art-placeholder{width:112px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative;overflow:hidden;border:1px solid #8e6d4c;background:radial-gradient(circle at 50% 40%,#563a2c,#191216 68%);color:#cdb99f;text-align:center;padding:8px}
+.track-art-placeholder:before{content:"✦";font-size:30px;color:#a77b51;text-shadow:0 0 18px #b33}
+.track-art-number{position:absolute;top:6px;left:8px;font-size:12px;color:#d4b28d}
+.track-art-caption{font-size:9px;letter-spacing:.12em}
+.listen-track-main{min-width:0}
+.listen-track-heading{display:flex;align-items:flex-start;gap:12px}
+.listen-number{color:#c08a5b;font-size:14px;letter-spacing:.1em;padding-top:4px}
+.listen-track-heading h3{margin:0 0 14px;color:#ead8c1;font-size:clamp(15px,2.4vw,19px);line-height:1.35;font-weight:500}
+.empty-player{display:flex;align-items:center;gap:12px;padding:9px 12px;border:1px solid #463832;background:#0b090b;color:#998a7c}
+.empty-player button{width:28px;height:28px;border:1px solid #5b493d;border-radius:50%;background:#21191a;color:#8f8174}
+.player-track{height:4px;flex:1;background:#453a35;border-radius:5px;overflow:hidden}
+.player-progress{height:100%;width:0;background:#b88759}
+.player-time{font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.listen-track{grid-template-columns:76px minmax(0,1fr);gap:11px;padding:10px}.track-art-placeholder{width:76px}.track-art-placeholder:before{font-size:22px}.track-art-caption{font-size:7px}.listen-track-heading{gap:7px}.empty-player{gap:7px;padding:7px}.player-time{font-size:10px}}
+
+
+.cover-lightbox{position:fixed;inset:0;z-index:1400;display:none;place-items:center;padding:24px;background:#050407f2;cursor:zoom-out}
+.cover-lightbox.open{display:grid}
+.cover-lightbox img{max-width:min(88vw,900px);max-height:88vh;object-fit:contain;box-shadow:0 15px 70px #000}
+.cover-lightbox button{position:absolute;top:20px;right:24px;border:1px solid #987653;background:#171115;color:#ead8c1;padding:10px 14px;font-size:20px;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -364,6 +394,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
   </div>
 </div>
 
+<div class="cover-lightbox" id="cover-lightbox" aria-hidden="true"><button type="button" id="cover-lightbox-close" aria-label="Закрыть">✕</button><img src="cover.png" alt="Обложка альбома STEN — Мрачно-Сказочный мир"></div>
 <main>
 
 <section class="tab-panel" id="panel-album" role="tabpanel">
@@ -409,31 +440,125 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 </section>
 
 <section class="tab-panel" id="panel-tracks" role="tabpanel">
-<div class="inner">
-<div class="kicker">Музыкальные главы</div>
-<h2>Трек-лист</h2>
-<p>Список композиций альбома.</p>
-<div class="tracklist">
-<div class="track"><span>01</span><span>Sten, Влада из Ада — Интро и начало сказочных миров (2027)</span></div>
-<div class="track"><span>02</span><span>Sten — Усадьба Троллей (Сингл) (2026)</span></div>
-<div class="track"><span>03</span><span>Sten — Граф и Скелет (2024)</span></div>
-<div class="track"><span>04</span><span>Sten — Зазеркалье (2025)</span></div>
-<div class="track"><span>05</span><span>Sten — Лето (Сингл) (2025)</span></div>
-<div class="track"><span>06</span><span>Sten, white dior — Легендарный немо (2026)</span></div>
-<div class="track"><span>07</span><span>Sten, Family end — Sweet Dreams (кавер) (2026)</span></div>
-<div class="track"><span>08</span><span>Sten — Баллада о Кукле и Колдуне (2025)</span></div>
-<div class="track"><span>09</span><span>Sten — Трактирщик и Колдун (2024)</span></div>
-<div class="track"><span>10</span><span>white dior — Я как будто Саня Sten (Скит) (2026)</span></div>
-<div class="track"><span>11</span><span>Sten — Корабль в Бутылке (2024)</span></div>
-<div class="track"><span>12</span><span>Sten — Домовой (2022)</span></div>
-<div class="track"><span>13</span><span>Sten — Шуточная песня (2026)</span></div>
-<div class="track"><span>14</span><span>Sten — Belka 2 (2026)</span></div>
-<div class="track"><span>15</span><span>Sten, Riven — Барабанщица (Переиздание) (2026)</span></div>
-<div class="track"><span>16</span><span>Sten — Яга (Демо) (2022)</span></div>
-<div class="track"><span>17</span><span>Sten, Cabral, Frank — Blac (2027)</span></div>
-<div class="track"><span>18</span><span>Sten — Рассказы и Баллады Сказочника и Черного Ворона (2027)</span></div>
+<div class="inner listening-album">
+<div class="kicker">Музыкальные главы · STEN</div>
+<h2>Прослушивание альбома</h2>
+<p class="listening-intro">Открой обложку альбома и выбери музыкальную главу. Проигрыватели появятся, когда будут добавлены аудиозаписи.</p>
+<button class="album-cover-view" id="album-cover-view" type="button" aria-label="Увеличить обложку альбома">
+  <img src="cover.png" alt="Обложка альбома Мрачно-Сказочный мир — STEN">
+  <span>Нажми, чтобы рассмотреть обложку</span>
+</button>
+<div class="tracklist listening-tracklist">
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten, Влада из Ада — Интро и начало сказочных миров (2027)"><span class="track-art-number">01</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">01</span><h3>Sten, Влада из Ада — Интро и начало сказочных миров (2027)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Усадьба Троллей (Сингл) (2026)"><span class="track-art-number">02</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">02</span><h3>Sten — Усадьба Троллей (Сингл) (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Граф и Скелет (2024)"><span class="track-art-number">03</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">03</span><h3>Sten — Граф и Скелет (2024)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Зазеркалье (2025)"><span class="track-art-number">04</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">04</span><h3>Sten — Зазеркалье (2025)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Лето (Сингл) (2025)"><span class="track-art-number">05</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">05</span><h3>Sten — Лето (Сингл) (2025)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten, white dior — Легендарный немо (2026)"><span class="track-art-number">06</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">06</span><h3>Sten, white dior — Легендарный немо (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten, Family end — Sweet Dreams (кавер) (2026)"><span class="track-art-number">07</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">07</span><h3>Sten, Family end — Sweet Dreams (кавер) (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Баллада о Кукле и Колдуне (2025)"><span class="track-art-number">08</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">08</span><h3>Sten — Баллада о Кукле и Колдуне (2025)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Трактирщик и Колдун (2024)"><span class="track-art-number">09</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">09</span><h3>Sten — Трактирщик и Колдун (2024)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: white dior — Я как будто Саня Sten (Скит) (2026)"><span class="track-art-number">10</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">10</span><h3>white dior — Я как будто Саня Sten (Скит) (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Корабль в Бутылке (2024)"><span class="track-art-number">11</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">11</span><h3>Sten — Корабль в Бутылке (2024)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Домовой (2022)"><span class="track-art-number">12</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">12</span><h3>Sten — Домовой (2022)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Шуточная песня (2026)"><span class="track-art-number">13</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">13</span><h3>Sten — Шуточная песня (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Belka 2 (2026)"><span class="track-art-number">14</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">14</span><h3>Sten — Belka 2 (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten, Riven — Барабанщица (Переиздание) (2026)"><span class="track-art-number">15</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">15</span><h3>Sten, Riven — Барабанщица (Переиздание) (2026)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Яга (Демо) (2022)"><span class="track-art-number">16</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">16</span><h3>Sten — Яга (Демо) (2022)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten, Cabral, Frank — Blac (2027)"><span class="track-art-number">17</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">17</span><h3>Sten, Cabral, Frank — Blac (2027)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
+<article class="listen-track">
+  <div class="track-art-placeholder" role="img" aria-label="Обложка трека: Sten — Рассказы и Баллады Сказочника и Черного Ворона (2027)"><span class="track-art-number">18</span><span class="track-art-caption">ОБЛОЖКА ТРЕКА</span></div>
+  <div class="listen-track-main"><div class="listen-track-heading"><span class="listen-number">18</span><h3>Sten — Рассказы и Баллады Сказочника и Черного Ворона (2027)</h3></div>
+    <div class="empty-player" aria-label="Пустой аудиопроигрыватель"><button type="button" disabled aria-label="Воспроизведение недоступно">▶</button><div class="player-track"><div class="player-progress"></div></div><span class="player-time">0:00 / 0:00</span></div>
+  </div>
+</article>
 </div>
-<p class="note">Перед вам полный Трек-Лист.</p>
+<p class="note">Всего 18 композиций · Аудио пока не загружено</p>
 </div>
 </section>
 
@@ -498,6 +623,28 @@ if (preorderPay && PREORDER_PAYMENT_ENABLED && /^https:\/\//i.test(PREORDER_PAYM
   preorderPay.target = '_blank';
   preorderPay.rel = 'noopener noreferrer';
 }
+
+const coverView = document.getElementById('album-cover-view');
+const coverLightbox = document.getElementById('cover-lightbox');
+const coverClose = document.getElementById('cover-lightbox-close');
+function closeCoverLightbox() {
+  if (!coverLightbox) return;
+  coverLightbox.classList.remove('open');
+  coverLightbox.setAttribute('aria-hidden', 'true');
+}
+if (coverView && coverLightbox) {
+  coverView.addEventListener('click', () => {
+    coverLightbox.classList.add('open');
+    coverLightbox.setAttribute('aria-hidden', 'false');
+  });
+  coverLightbox.addEventListener('click', event => {
+    if (event.target === coverLightbox) closeCoverLightbox();
+  });
+}
+if (coverClose) coverClose.addEventListener('click', closeCoverLightbox);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeCoverLightbox();
+});
 
 const nav = document.querySelector('.nav');
 const menuToggle = document.querySelector('.menu-toggle');
@@ -644,7 +791,11 @@ const languageTexts = {
   '#panel-creatures .card:nth-child(5) p':['Те, кто не смог оставить этот мир.','Those who could not leave this world behind.'],
   '#panel-creatures .card:nth-child(6) h3':['Чудовища','Monsters'],
   '#panel-creatures .card:nth-child(6) p':['Древние существа из самых тёмных легенд.','Ancient beings from the darkest legends.'],
-  '#panel-tracks .kicker':['Музыкальные главы','Musical Chapters'],
+  '#panel-tracks .kicker':['Музыкальные главы · STEN','Musical Chapters · STEN'],
+  '#panel-tracks h2':['Прослушивание альбома','Listen to the Album'],
+  '.listening-intro':['Открой обложку альбома и выбери музыкальную главу. Проигрыватели появятся, когда будут добавлены аудиозаписи.','View the album cover and choose a musical chapter. Players will become available when audio is added.'],
+  '.album-cover-view span':['Нажми, чтобы рассмотреть обложку','Click to view the cover'],
+  '.listening-album .note':['Всего 18 композиций · Аудио пока не загружено','18 tracks · Audio has not been uploaded yet'],
   '#panel-tracks h2':['Трек-лист','Tracklist'],
   '#panel-tracks .inner > p:first-of-type':['Список композиций альбома.','Album tracklist.'],
 
