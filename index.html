@@ -275,6 +275,22 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 }
 
 
+
+/* Отдельная вкладка выбора музыкальных глав */
+.chapters-screen{position:fixed;inset:0;z-index:1200;display:none;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#49301f66,transparent 58%),#08070af5}
+.chapters-screen.open{display:grid;animation:fade .35s ease}
+.chapters-card{width:min(720px,100%);padding:clamp(28px,6vw,58px);text-align:center;border:1px solid #9a7954;background:linear-gradient(180deg,#21191d,#100d11);box-shadow:0 0 90px #000}
+.chapters-card h2{font-family:'UnifrakturCook',serif;color:#ead6bd;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:18px 0}
+.chapters-card p{font-size:20px}
+.chapters-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.chapters-choice{display:flex;min-height:130px;flex-direction:column;justify-content:center;gap:10px;padding:20px 14px;border:1px solid #9a7954;background:linear-gradient(145deg,#35251e,#171216);color:#ead6bd;font:inherit;transition:.2s}
+.chapters-choice strong{font-size:22px;font-weight:600}
+.chapters-choice span{font-size:16px;color:#b9a891}
+.chapters-choice.primary{cursor:pointer;border-color:#c18b58;background:linear-gradient(145deg,#604027,#211713)}
+.chapters-choice.primary:hover{transform:translateY(-3px);box-shadow:0 8px 30px #0008,0 0 20px #c18b5844}
+.chapters-choice:disabled{opacity:.7;cursor:default}
+@media(max-width:600px){.chapters-screen{padding:14px}.chapters-card{padding:30px 18px}.chapters-actions{grid-template-columns:1fr;gap:10px}.chapters-choice{min-height:94px;padding:14px}.chapters-choice strong{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -321,12 +337,30 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
       <div class="gate-date">01.05.2027</div>
       <div class="preorder-divider"></div>
       <div class="gate-links">
-        <button class="gate-link" type="button" data-gate-tab="tracks"><strong>Содержимое врат</strong><span>Открыть музыкальные главы и трек-лист</span></button>
+        <button class="gate-link" type="button" id="open-chapters-tab"><strong>Музыкальные главы</strong><span>Выбрать, где открыть главы альбома</span></button>
         <button class="gate-link" type="button" data-gate-tab="album"><strong>Легенда альбома</strong><span>Узнать историю тёмной сказки</span></button>
         <button class="gate-link" type="button" data-gate-tab="preorder"><strong>Предзаказ</strong><span>Перейти к раннему доступу</span></button>
       </div>
     </div>
     <div class="gate-doors" aria-hidden="true"><div class="gate-door left"></div><div class="gate-door right"></div></div>
+  </div>
+</div>
+
+<div class="chapters-screen" id="chapters-screen" aria-hidden="true">
+  <div class="chapters-card">
+    <div class="kicker" id="chapters-kicker">Музыкальные главы · STEN</div>
+    <h2 id="chapters-title">Выбери, где открыть главы</h2>
+    <p id="chapters-description">Продолжи путешествие по музыкальному миру Азерота.</p>
+    <div class="chapters-actions">
+      <button class="chapters-choice" id="chapters-vk" type="button" disabled>
+        <strong id="chapters-vk-title">Скоро во ВКонтакте</strong>
+        <span id="chapters-vk-subtitle">Раздел скоро появится</span>
+      </button>
+      <button class="chapters-choice primary" id="chapters-site" type="button">
+        <strong id="chapters-site-title">На сайте</strong>
+        <span id="chapters-site-subtitle">Открыть полный трек-лист</span>
+      </button>
+    </div>
   </div>
 </div>
 
@@ -542,6 +576,13 @@ if (gateOverlay) {
       showTab(tab);
     });
   });
+  const chaptersTabButton = document.getElementById('open-chapters-tab');
+  if (chaptersTabButton) {
+    chaptersTabButton.addEventListener('click', () => {
+      setGates(false);
+      window.open(location.pathname + '?chapters=1', '_blank', 'noopener');
+    });
+  }
 }
 
 
@@ -561,7 +602,14 @@ const languageTexts = {
   '.gate-content > p':['Перед тобой открылся Мрачно-Сказочный мир. Выбери, какую тайну исследовать первой.','The Dark Fairy-Tale World lies before you. Choose which mystery to explore first.'],
   '.gate-content .preorder-date-label':['Мировая премьера альбома','Worldwide Album Release'],
   '.gate-link:nth-child(1) strong':['Содержимое врат','The Gate’s Secrets'],
-  '.gate-link:nth-child(1) span':['Открыть музыкальные главы и трек-лист','Explore the musical chapters and tracklist'],
+  '.gate-link:nth-child(1) span':['Выбрать, где открыть главы альбома','Choose where to open the album chapters'],
+  '#chapters-kicker':['Музыкальные главы · STEN','Musical Chapters · STEN'],
+  '#chapters-title':['Выбери, где открыть главы','Choose where to open the chapters'],
+  '#chapters-description':['Продолжи путешествие по музыкальному миру Азерота.','Continue your journey through the musical world of Azeroth.'],
+  '#chapters-vk-title':['Скоро во ВКонтакте','Coming soon on VKontakte'],
+  '#chapters-vk-subtitle':['Раздел скоро появится','This section is coming soon'],
+  '#chapters-site-title':['На сайте','On the website'],
+  '#chapters-site-subtitle':['Открыть полный трек-лист','Open the full tracklist'],
   '.gate-link:nth-child(2) strong':['Легенда альбома','The Album Legend'],
   '.gate-link:nth-child(2) span':['Узнать историю тёмной сказки','Discover the story behind the dark fairy tale'],
   '.gate-link:nth-child(3) strong':['Предзаказ','Pre-order'],
@@ -678,6 +726,25 @@ setLanguage(savedLanguage);
 const initialTab = location.hash.slice(1);
 if (initialTab && initialTab !== 'home') showTab(initialTab);
 else showTab('home');
+
+const chaptersScreen = document.getElementById('chapters-screen');
+if (new URLSearchParams(location.search).get('chapters') === '1' && chaptersScreen) {
+  chaptersScreen.classList.add('open');
+  chaptersScreen.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+const chaptersSiteButton = document.getElementById('chapters-site');
+if (chaptersSiteButton) {
+  chaptersSiteButton.addEventListener('click', () => {
+    if (chaptersScreen) {
+      chaptersScreen.classList.remove('open');
+      chaptersScreen.setAttribute('aria-hidden', 'true');
+    }
+    document.body.style.overflow = '';
+    history.replaceState(null, '', location.pathname + '#tracks');
+    showTab('tracks');
+  });
+}
 </script>
 
 </body>
