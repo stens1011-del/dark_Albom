@@ -336,6 +336,39 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .track-cover-preview-image{display:block;width:100%;height:auto;max-height:88vh;max-width:100%;object-fit:contain;object-position:center;margin:auto;box-shadow:0 15px 70px #000}
 .cover-lightbox button{position:absolute;top:20px;right:24px;border:1px solid #987653;background:#171115;color:#ead8c1;padding:10px 14px;font-size:20px;cursor:pointer}
 
+
+/* NEWS CTA — visual language of the album website */
+.news-album-action { margin-top:22px; }
+.news-album-link {
+  display:inline-flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:50px;
+  padding:13px 24px;
+  color:#ead6bd !important;
+  background:linear-gradient(135deg,#35251e 0%,#171216 100%) !important;
+  border:1px solid #9a7954 !important;
+  border-radius:0 !important;
+  box-shadow:inset 0 0 0 1px rgba(193,139,88,.1),0 8px 28px rgba(0,0,0,.35);
+  font:500 15px/1.3 Georgia,"Times New Roman",serif !important;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  text-decoration:none !important;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.news-album-link span { color:#c18b58 !important; font-size:17px; }
+.news-album-link:hover {
+  color:#f4dfc3 !important;
+  background:linear-gradient(135deg,#49301f 0%,#211719 100%) !important;
+  border-color:#e0b77f !important;
+  box-shadow:0 8px 30px rgba(0,0,0,.42),0 0 22px rgba(193,139,88,.22);
+  transform:translateY(-3px);
+}
+@media(max-width:650px) {
+  .news-album-link { width:100%; padding:14px 15px; text-align:center; font-size:12px !important; letter-spacing:.08em; }
+}
+
 </style>
 </head>
 <body>
