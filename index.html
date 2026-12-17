@@ -353,7 +353,7 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
     <p id="chapters-description">Продолжи путешествие по музыкальному миру Азерота.</p>
     <div class="chapters-actions">
       <button class="chapters-choice" id="chapters-vk" type="button" disabled>
-        <strong id="chapters-vk-title">Скоро во ВКонтакте</strong>
+        <strong id="chapters-vk-title">ВКонтакте</strong>
         <span id="chapters-vk-subtitle">Раздел скоро появится</span>
       </button>
       <button class="chapters-choice primary" id="chapters-site" type="button">
@@ -580,7 +580,12 @@ if (gateOverlay) {
   if (chaptersTabButton) {
     chaptersTabButton.addEventListener('click', () => {
       setGates(false);
-      window.open(location.pathname + '?chapters=1', '_blank', 'noopener');
+      const chaptersScreen = document.getElementById('chapters-screen');
+      if (chaptersScreen) {
+        chaptersScreen.classList.add('open');
+        chaptersScreen.setAttribute('aria-hidden', 'false');
+      }
+      document.body.style.overflow = 'hidden';
     });
   }
 }
@@ -606,7 +611,7 @@ const languageTexts = {
   '#chapters-kicker':['Музыкальные главы · STEN','Musical Chapters · STEN'],
   '#chapters-title':['Выбери, где открыть главы','Choose where to open the chapters'],
   '#chapters-description':['Продолжи путешествие по музыкальному миру Азерота.','Continue your journey through the musical world of Azeroth.'],
-  '#chapters-vk-title':['Скоро во ВКонтакте','Coming soon on VKontakte'],
+  '#chapters-vk-title':['ВКонтакте','VKontakte'],
   '#chapters-vk-subtitle':['Раздел скоро появится','This section is coming soon'],
   '#chapters-site-title':['На сайте','On the website'],
   '#chapters-site-subtitle':['Открыть полный трек-лист','Open the full tracklist'],
