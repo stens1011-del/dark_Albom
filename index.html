@@ -332,7 +332,8 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 .cover-lightbox [hidden]{display:none!important}
 .cover-lightbox img,.track-cover-preview{max-width:min(88vw,900px);max-height:88vh;width:min(78vw,560px);aspect-ratio:1;object-fit:contain;box-shadow:0 15px 70px #000}.track-cover-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border:2px solid #a77b51;background:radial-gradient(circle at 50% 40%,#563a2c,#191216 68%);color:#ead8c1;font-size:clamp(28px,5vw,54px);letter-spacing:.12em;text-align:center;padding:24px}.track-cover-preview .track-art-number{font-size:18px}
 .track-cover-preview:has(.track-cover-preview-image){display:block;padding:0;border:0;background:transparent;box-shadow:none;width:min(88vw,900px);max-width:88vw;max-height:88vh;aspect-ratio:auto;overflow:visible}
-.track-cover-preview-image{display:block;width:100%;height:auto;max-height:88vh;object-fit:contain;box-shadow:0 15px 70px #000}
+.track-cover-preview:has(.track-cover-preview-image){justify-self:center;align-self:center;margin:auto;display:flex;align-items:center;justify-content:center;width:min(88vw,900px)}
+.track-cover-preview-image{display:block;width:100%;height:auto;max-height:88vh;max-width:100%;object-fit:contain;object-position:center;margin:auto;box-shadow:0 15px 70px #000}
 .cover-lightbox button{position:absolute;top:20px;right:24px;border:1px solid #987653;background:#171115;color:#ead8c1;padding:10px 14px;font-size:20px;cursor:pointer}
 
 </style>
