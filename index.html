@@ -297,6 +297,9 @@ p{font-size:clamp(20px,2.2vw,24px);line-height:1.55;color:#c9bdad;margin:0 0 18p
 @media(max-width:600px){.chapters-screen{padding:14px}.chapters-card{padding:30px 18px}.chapters-actions{grid-template-columns:1fr;gap:10px}.chapters-choice{min-height:94px;padding:14px}.chapters-choice strong{font-size:20px}}
 
 
+/* Поднимаем содержимое вкладки прослушивания выше */
+#panel-tracks{padding-top:24px}
+
 /* Альбомное прослушивание и карточки треков */
 .listening-album{text-align:center}
 .listening-intro{max-width:760px;margin:0 auto 28px}
@@ -826,8 +829,6 @@ const languageTexts = {
   '.listening-intro':['Открой обложку альбома и выбери музыкальную главу. Проигрыватели появятся, когда будут добавлены аудиозаписи.','View the album cover and choose a musical chapter. Players will become available when audio is added.'],
   '.album-cover-view span':['Нажми, чтобы рассмотреть обложку','Click to view the cover'],
   '.listening-album .note':['Всего 18 композиций · Аудио пока не загружено','18 tracks · Audio has not been uploaded yet'],
-  '#panel-tracks h2':['Трек-лист','Tracklist'],
-  '#panel-tracks .inner > p:first-of-type':['Список композиций альбома.','Album tracklist.'],
 
   '#panel-tracks .note':['Перед вам полный Трек-Лист.','Here is the complete tracklist.'],
   '#panel-tracks .track:nth-child(1) span:nth-child(2)':['Sten, Влада из Ада — Интро и начало сказочных миров (2027)','Sten, Vlada iz Ada — Intro and the Beginning of Fairy-Tale Worlds (2027)'],
